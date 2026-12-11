@@ -1,0 +1,633 @@
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.sidebar-user {
+  overflow: hidden;
+  color: #a9aec2;
+  font-size: 11px;
+  padding: 8px;
+}
+
+.user-email {
+  overflow-wrap: anywhere;
+}
+
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid #343a55;
+  border-radius: 8px;
+  color: #ffaaaa;
+  background: transparent;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.logout-button:hover {
+  background: #252a43;
+}
+
+/* ==================================
+   SPENDWISE AI - PREMIUM SIDEBAR
+================================== */
+
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 17px 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9ff 100%);
+  border-right: 1px solid #eceaf5;
+  box-sizing: border-box;
+  z-index: 20;
+}
+
+/* Brand */
+
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 7px 32px;
+}
+
+.brand-icon {
+  width: 47px;
+  height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #7665f5, #5141d9);
+  box-shadow: 0 7px 18px rgba(101, 82, 230, 0.25);
+}
+
+.brand-text h2 {
+  margin: 0;
+  color: #242044;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.brand-text h2 span {
+  color: #7462ed;
+  margin-left: 4px;
+}
+
+.brand-text p {
+  margin: 4px 0 0;
+  color: #9691ae;
+  font-size: 11px;
+}
+
+/* Navigation */
+
+.sidebar-section {
+  flex: 1;
+}
+
+.menu-heading {
+  margin: 0 0 13px 10px;
+  color: #a29db5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar .menu-link {
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 13px;
+  color: #77738e;
+  text-decoration: none;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.sidebar .menu-link:hover {
+  color: #6554df;
+  background: #f1efff;
+  transform: translateX(2px);
+}
+
+.sidebar .menu-link.active {
+  color: #ffffff;
+  background: linear-gradient(110deg, #7765f3, #5c4bdc);
+  box-shadow: 0 6px 15px rgba(102, 84, 225, 0.2);
+}
+
+.menu-chevron {
+  margin-left: auto;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.menu-link:hover .menu-chevron,
+.menu-link.active .menu-chevron {
+  opacity: 0.8;
+}
+
+.ai-menu-tag {
+  margin-left: auto;
+  padding: 3px 6px;
+  border-radius: 5px;
+  color: #6958e7;
+  background: #eeebff;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.menu-link.active .ai-menu-tag {
+  margin-left: auto;
+  color: #6654df;
+  background: #ffffff;
+}
+
+/* Bottom section */
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-tip {
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #e9e5ff;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f5f2ff, #f0f5ff);
+}
+
+.tip-icon {
+  width: 31px;
+  height: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7461e9;
+  background: white;
+  border-radius: 9px;
+}
+
+.sidebar-tip p {
+  margin: 9px 0 0;
+  color: #716b91;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-top: 17px;
+  border-top: 1px solid #eceaf4;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(135deg, #8b7cf5, #5143d2);
+  font-weight: 800;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-details strong {
+  color: #292542;
+  font-size: 12px;
+}
+
+.user-details span {
+  overflow: hidden;
+  color: #9994ae;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-button {
+  width: 100%;
+  min-height: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #f0dfe5;
+  border-radius: 10px;
+  color: #d35c75;
+  background: #fff8fa;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  color: white;
+  background: #dc637e;
+  border-color: #dc637e;
+}
+
+/* Smaller screens */
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+    padding: 20px 12px;
+  }
+
+  .brand-text h2 {
+    font-size: 19px;
+  }
+}
+
+/* =====================================
+   SPENDWISE AI - MAIN LAYOUT FIX
+===================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-container {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.app-container > .sidebar {
+  flex: 0 0 260px;
+  width: 260px;
+  height: 100vh;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 28px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.stats-grid {
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.charts-grid {
+  width: 100%;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+
+.dashboard-card,
+.stat-card {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container > .sidebar {
+    flex-basis: 220px;
+    width: 220px;
+  }
+
+  .main-content {
+    width: calc(100% - 220px);
+  }
+
+  .page-content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 550px) {
+  .app-container > .sidebar {
+    flex-basis: 75px;
+    width: 75px;
+    padding: 15px 8px;
+  }
+
+  .main-content {
+    width: calc(100% - 75px);
+  }
+
+  .page-content {
+    padding: 12px;
+  }
+
+  .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==================================
+   SPENDWISE AI - PREMIUM NAVBAR
+================================== */
+
+.top-navbar {
+  width: 100%;
+  min-height: 90px;
+  padding: 18px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #edf0f5;
+  position: relative;
+  z-index: 30;
+}
+
+.navbar-welcome h3 {
+  margin: 0 0 5px;
+  color: #202b40;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.navbar-welcome p {
+  margin: 0;
+  color: #929bad;
+  font-size: 12px;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search-box {
+  width: 260px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  color: #969bb0;
+  background: #f8f8fc;
+  border: 1px solid #ececf4;
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.search-box:focus-within {
+  border-color: #7968ee;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(118, 101, 243, 0.08);
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #30354b;
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: #a2a6b7;
+}
+
+.clear-search {
+  border: none;
+  background: transparent;
+  color: #929bad;
+  cursor: pointer;
+  display: flex;
+}
+
+.navbar-menu-wrapper {
+  position: relative;
+}
+
+.icon-button,
+.profile-button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border: 1px solid #ececf4;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #72778d;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.icon-button:hover,
+.icon-button.selected,
+.profile-button:hover {
+  color: #6857e8;
+  background: #f3f1ff;
+  border-color: #e5e0ff;
+}
+
+.notification-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: 8px;
+  right: 8px;
+  border-radius: 50%;
+  background: #ef647e;
+  border: 1px solid white;
+}
+
+.navbar-dropdown {
+  position: absolute;
+  top: 53px;
+  right: 0;
+  width: 260px;
+  padding: 17px;
+  background: white;
+  border: 1px solid #ececf4;
+  border-radius: 13px;
+  box-shadow: 0 12px 35px rgba(35, 32, 75, 0.12);
+  z-index: 50;
+}
+
+.navbar-dropdown h4 {
+  margin: 0;
+  color: #252942;
+  font-size: 14px;
+}
+
+.notification-empty {
+  padding: 25px 5px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  color: #8375e8;
+  text-align: center;
+}
+
+.notification-empty strong {
+  color: #34364e;
+  font-size: 13px;
+}
+
+.notification-empty p {
+  margin: 0;
+  color: #929bad;
+  font-size: 11px;
+}
+
+.profile-menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f5;
+  color: #7161e8;
+}
+
+.profile-menu-heading div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-menu-heading strong {
+  color: #30334a;
+  font-size: 13px;
+}
+
+.profile-menu-heading span {
+  color: #929bad;
+  font-size: 11px;
+}
+
+.profile-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 5px 3px;
+  color: #666b80;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.profile-dropdown a:hover {
+  color: #6958e7;
+}
+
+@media (max-width: 768px) {
+  .top-navbar {
+    padding: 15px 18px;
+  }
+
+  .search-box {
+    width: 200px;
+  }
+}
+
+@media (max-width: 550px) {
+  .top-navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .search-box {
+    flex: 1;
+    width: auto;
+  }
+}
+

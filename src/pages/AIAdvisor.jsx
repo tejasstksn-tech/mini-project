@@ -5,12 +5,9 @@ import {
   CalendarDays, Target, ShieldCheck, SlidersHorizontal
 } from "lucide-react";
 
-import {
-  collection,
-  onSnapshot
-} from "firebase/firestore";
-
+import { collection, onSnapshot } from "firebase/firestore";
 import { db } from "../services/firebase";
+import { model } from "../services/ai";
 import { useAuth } from "../context/AuthContext";
 import "../styles/AIAdvisor.css";
 
@@ -38,14 +35,16 @@ function AIAdvisor() {
   const [dataError, setDataError] = useState("");
 
   const [message, setMessage] = useState("");
+  const [isSending, setIsSending] = useState(false);
+
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "Hey! I'm your SpendWise financial assistant. Your financial records will help us understand your spending and savings."
+      text: "Hey! I'm your SpendWise financial assistant. Ask me about your spending, savings, budgets and financial goals."
     }
   ]);
 
-  // STEP 1: Listen to Firebase transactions and savings goals
+  // STEP 1: Listen to Firestore transactions and savings goals
   useEffect(() => {
     if (!user?.uid) {
       setTransactions([]);
@@ -158,7 +157,7 @@ function AIAdvisor() {
     };
   }, [goals]);
 
-  // STEP 4: Calculate an indicative savings-rate score
+  // STEP 4: Calculate financial health indicator
   const healthScore = summary.income > 0
     ? Math.max(
         0,
@@ -182,42 +181,165 @@ function AIAdvisor() {
       .slice(0, 5);
   }, [transactions]);
 
-const overview = useMemo(() => {
-  const total =
-    summary.income +
-    summary.expenses +
-    Math.max(0, summary.balance);
+  // STEP 6: Prepare financial overview
+  const overview = useMemo(() => {
+    const total =
+      summary.income +
+      summary.expenses +
+      Math.max(0, summary.balance);
 
-  if (total <= 0) {
-    return { income: 0, expenses: 0, balance: 0 };
-  }
+    if (total <= 0) {
+      return { income: 0, expenses: 0, balance: 0 };
+    }
 
-  return {
-    income: (summary.income / total) * 100,
-    expenses: (summary.expenses / total) * 100,
-    balance: (Math.max(0, summary.balance) / total) * 100
-  };
-}, [summary]);
+    return {
+      income: (summary.income / total) * 100,
+      expenses: (summary.expenses / total) * 100,
+      balance: (Math.max(0, summary.balance) / total) * 100
+    };
+  }, [summary]);
 
-  // STEP 7: Chat interface (AI integration comes in the next phase)
-  function handleSend(event) {
+  // STEP 7: REAL GEMINI AI CHAT
+  async function handleSend(event) {
     event.preventDefault();
 
     const question = message.trim();
-    if (!question) return;
 
-    setMessages((previous) => [
-      ...previous,
-      { role: "user", text: question },
-      {
-        role: "assistant",
-        text: "Your financial data is now connected. The actual AI-powered analysis and personalized recommendations will be enabled in our next integration step."
-      }
-    ]);
+    if (!question || isSending) return;
 
+    if (loading) {
+      setMessages((previous) => [
+        ...previous,
+        { role: "user", text: question },
+        {
+          role: "assistant",
+          text: "Please wait while I load your financial records."
+        }
+      ]);
+      setMessage("");
+      return;
+    }
+
+    const userMessage = { role: "user", text: question };
+
+    setMessages((previous) => [...previous, userMessage]);
     setMessage("");
+    setIsSending(true);
+
+    try {
+      // Prepare transaction information for Gemini
+      const transactionDetails = transactions
+        .slice(-50)
+        .map((item) => ({
+          title: item.title || "Transaction",
+          category: item.category || "Other",
+          type: item.type || "Unknown",
+          amount: Number(item.amount) || 0,
+          date: getDateValue(item.date)?.toLocaleDateString("en-IN") || "Unknown"
+        }));
+
+      // Prepare savings goals for Gemini
+      const savingsDetails = goals.map((goal) => ({
+        name: goal.title || goal.name || "Savings goal",
+        targetAmount: Number(goal.targetAmount) || 0,
+        currentAmount: Number(goal.currentAmount) || 0
+      }));
+
+      // Give Gemini the user's financial context
+      const prompt = `
+You are SpendWise AI, an intelligent personal finance assistant
+inside an Indian personal finance management application.
+
+Your job is to help users understand their money, spending,
+budgeting, saving and financial goals.
+
+IMPORTANT RULES:
+1. Give clear, friendly and practical answers.
+2. Use Indian Rupees (₹) for all financial amounts.
+3. Use the financial information supplied below.
+4. Never invent transactions or financial records.
+5. If there are no records, clearly explain that.
+6. Give suggestions based on the user's actual financial data.
+7. Explain financial concepts in beginner-friendly language.
+8. Do not guarantee investment returns or profits.
+9. Explain risks when discussing investment options.
+10. Distinguish educational information from professional financial advice.
+11. Do not claim that you can directly access bank or UPI accounts.
+12. Do not recommend investing money needed for immediate expenses.
+
+USER FINANCIAL SUMMARY:
+
+Total Income: ${formatMoney(summary.income)}
+Total Expenses: ${formatMoney(summary.expenses)}
+Current Calculated Balance: ${formatMoney(summary.balance)}
+
+Savings Goals:
+${JSON.stringify(savingsDetails, null, 2)}
+
+Recent Financial Transactions:
+${JSON.stringify(transactionDetails, null, 2)}
+
+User's Question:
+${question}
+
+Provide a personalized answer using the information above.
+Use short paragraphs and numbered steps when helpful.
+If the user asks about saving or budgeting, include practical
+suggestions with realistic amounts where the available data supports them.
+`;
+
+      // Send prompt to the actual Gemini model
+      const result = await model.generateContent(prompt);
+
+      const aiResponse = result.response.text();
+
+      if (!aiResponse || !aiResponse.trim()) {
+        throw new Error("Gemini returned an empty response.");
+      }
+
+      // Display Gemini's real response
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          text: aiResponse.trim()
+        }
+      ]);
+
+    } catch (error) {
+      console.error("Gemini AI error:", error);
+
+      let errorMessage =
+        "Sorry, I couldn't generate a response right now. Please try again.";
+
+      if (
+        error.message?.includes("API key") ||
+        error.message?.includes("403")
+      ) {
+        errorMessage =
+          "AI access was denied. Please check your Firebase AI Logic configuration and API access.";
+      } else if (
+        error.message?.includes("429") ||
+        error.message?.includes("quota")
+      ) {
+        errorMessage =
+          "The AI request limit has been reached. Please wait and try again.";
+      }
+
+      setMessages((previous) => [
+        ...previous,
+        {
+          role: "assistant",
+          text: errorMessage
+        }
+      ]);
+
+    } finally {
+      setIsSending(false);
+    }
   }
 
+  // STEP 8: Suggested questions
   const prompts = [
     "Analyze my spending",
     "Suggest a budget",
@@ -284,7 +406,7 @@ const overview = useMemo(() => {
               <h2>SpendWise Assistant</h2>
               <span>
                 <span className="ai-online-dot"></span>
-                Financial assistant
+                {isSending ? "Thinking..." : "Financial assistant"}
               </span>
             </div>
 
@@ -321,11 +443,13 @@ const overview = useMemo(() => {
             </div>
           </div>
 
+          {/* SUGGESTED PROMPTS */}
           <div className="ai-prompts">
             {prompts.map((prompt) => (
               <button
                 key={prompt}
                 onClick={() => setMessage(prompt)}
+                disabled={isSending}
               >
                 <Sparkles size={13} />
                 {prompt}
@@ -333,6 +457,7 @@ const overview = useMemo(() => {
             ))}
           </div>
 
+          {/* CHAT MESSAGES */}
           <div className="ai-conversation">
             {messages.map((item, index) => (
               <div
@@ -345,23 +470,36 @@ const overview = useMemo(() => {
                   </div>
                 )}
 
-                <p>{item.text}</p>
+                <p style={{ whiteSpace: "pre-wrap" }}>
+                  {item.text}
+                </p>
               </div>
             ))}
+
+            {isSending && (
+              <div className="ai-message assistant">
+                <div className="ai-message-avatar">
+                  <Bot size={16} />
+                </div>
+                <p>Analyzing your finances... ✨</p>
+              </div>
+            )}
           </div>
 
+          {/* CHAT INPUT */}
           <form className="ai-chat-input" onSubmit={handleSend}>
             <input
               type="text"
               placeholder="Ask me anything about your finances..."
               value={message}
               onChange={(event) => setMessage(event.target.value)}
+              disabled={isSending}
             />
 
             <button
               type="submit"
               aria-label="Send message"
-              disabled={!message.trim()}
+              disabled={!message.trim() || isSending}
             >
               <Send size={19} />
             </button>

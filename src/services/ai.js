@@ -1,13 +1,7 @@
 
-import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
-import app from "./firebase";
+import { geminiModel } from "./firebase";
 
-// Connect Firebase AI Logic to your existing Firebase app
-const ai = getAI(app, {
-  backend: new GoogleAIBackend(),
-});
+// Shared Gemini AI model for SpendWise AI
+export const model = geminiModel;
 
-// Use the Gemini model
-export const model = getGenerativeModel(ai, {
-  model: "gemini-4-hydrogen",
-});
+export default model;
